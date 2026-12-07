@@ -1,0 +1,15 @@
+id = "at_most_113"
+kind = "settle"
+theorem = "FiveCover.at_most_113"
+statement = "FiveCover.at_most_113.Statement"
+level = "hard"
+standing = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Unrestricted C(16,8,5) <= 113. Give at most 113 eight-element blocks and cover each five-set at least once, or prove no such family exists. Translation invariance, complement pairing and linearity are NOT required. The known 114-block certificate and a cheaper independent checker are linked in README."
+[source]
+id = "One below Cairn Commons C-13; covering number C(16,8,5)"
+address = "https://cairn-commons.com/claims/C-13"
+in_words = "Can at most 113 eight-person groups be chosen from 16 people so that every five people belong together to at least one of the chosen groups?"
+unsolved_as_of = 2026-12-07

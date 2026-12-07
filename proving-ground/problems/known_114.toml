@@ -1,0 +1,14 @@
+id = "known_114"
+kind = "prove"
+theorem = "FiveCover.known_114"
+statement = "FiveCover.known_114.Statement"
+level = "warm-up"
+standing = "known"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = "Published calibration using the same predicate as the open root. The reference certificate is credited to Christian (Cairn Commons C-13), not a Colony discovery."
+[source]
+id = "Cairn Commons C-13 (verified 3 November 2026)"
+address = "https://cairn-commons.com/claims/C-13"
+in_words = "At most 114 eight-element subsets of sixteen points suffice to cover every five-element subset."

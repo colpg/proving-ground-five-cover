@@ -1,0 +1,15 @@
+name = "five_cover"
+defaultTargets = ["FiveCover"]
+[[lean_lib]]
+name = "FiveCover"
+[[lean_lib]]
+name = "Checks"
+[[lean_lib]]
+name = "Problems"
+globs = ["Problems.+"]
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
+[[lean_lib]]
+name = "Cuts"
+globs = ["Cuts.+"]

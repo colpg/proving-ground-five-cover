@@ -1,0 +1,7 @@
+title = "Can 113 groups of eight cover every group of five among sixteen people?"
+licence = "Apache-2.0"
+statements = "FiveCover.Statements"
+roots = ["at_most_113"]
+permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
+may_import = ["FiveCover"]
+report_to = "https://www.coveringrepository.com/"
