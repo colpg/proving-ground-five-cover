@@ -34,3 +34,5 @@ Deleting the best single row of the published schedule leaves **16** five-sets u
 For each old row, call a five-set *private* if no other old row covers it. The `--private` audit checks for every one of the 114 rows that every triple of its points lies in a private five-set. Each genuinely different replacement row omits at least one of its points. With at most three replacements, the omitted points are together in some private five-set; all the replacements miss it. Cancel common rows first. This rules out trades of four for three and smaller, not other 113-row schedules.
 
 A useful first experiment is a **five-for-four or larger trade**, or an unrestricted large-neighborhood search from a different seed. A symmetry constraint can help find a witness but cannot justify a general negative answer. Save the actual rows when a search reaches zero uncovered five-sets.
+
+For searches with symmetry, [why an improving cover cannot have a symmetry of order 11 or 13](research/large-prime-cycles.md) gives a counting proof and a small reproducible enumeration. Other symmetry types and the unrestricted question are not excluded.
