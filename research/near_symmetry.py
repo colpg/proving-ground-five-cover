@@ -124,16 +124,22 @@ def main():
     stats = {b: Counter(quint[encode(q)] for q in combinations(bits(b), 5))
              for b in costs}
     cuts = json.loads((HERE / "near_symmetry_prices.json").read_text())
+    extra = json.loads((HERE / "near_symmetry_extension.json").read_text())
+    from residual_search import decide
+    # Three edges of a triangle require three 2-sets, not two.
+    assert decide([3, 5, 6], 3, points=3, block_size=2, strength=2)[0]
+    assert not decide([3, 5, 6], 2, points=3, block_size=2, strength=2)[0]
     assert affordable([0b011, 0b110], [3, 5, 3], 5)[0]
     assert not affordable([0b011, 0b110], [3, 5, 3], 4)[0]
-    for e in range(1, 16, 2):
+    for e in range(1, 22, 2):
         cap = 113 - e
         candidates = sorted(b for b in costs if costs[b] <= cap)
         inc = {q: encode(i for i, b in enumerate(candidates) if stats[b][q])
                for q in masses}
         needs = [inc[q] for q, n in masses.items()
                  if n > e * max(row[q] for row in stats.values())]
-        for support in cuts[str(e)]:
+        record = extra.get(str(e), {})
+        for support in (cuts[str(e)] if not record else record["prices"]):
             weights = dict(support)
             assert len(weights) == len(support) and weights
             assert all(q in masses and type(w) is int and w > 0 for q,w in support)
@@ -142,6 +148,23 @@ def main():
             assert total > e * one, (e, support)
             options = 0
             for q in weights:
+                options |= inc[q]
+            needs.append(options)
+        # If a family of ordinary requirements cannot be covered by e arbitrary
+        # blocks, at least one of its requirements must be covered by the core.
+        types = []
+        for mask_list in record.get("types", []):
+            assert mask_list and all(q in masses for q in mask_list)
+            target = [q for q, rep in quint.items() if rep in mask_list]
+            answer, nodes = decide(target, e)
+            assert not answer, ("exception cover found", e, mask_list)
+            types.append(target)
+            print(f"  residual of {len(target)} five-sets excluded ({nodes} nodes)", flush=True)
+        for index, perm in record.get("instances", []):
+            assert sorted(perm) == list(range(16))
+            reps = {quint[image(q, perm)] for q in types[index]}
+            options = 0
+            for q in reps:
                 options |= inc[q]
             needs.append(options)
         answer, nodes = affordable(needs, [costs[b] for b in candidates], cap)
